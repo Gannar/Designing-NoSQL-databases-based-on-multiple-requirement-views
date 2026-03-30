@@ -1,0 +1,64 @@
+🔄 Part 2: Refactored Design
+🧠 New Requirements Impact
+
+Need analytics → optimize for aggregation
+
+Need high availability → distribute system
+
+🚀 1. Sharding
+
+Shard orders collection by userId
+
+👉 Benefits:
+
+Handles thousands of transactions/sec
+
+Distributes load across nodes
+
+🔁 2. Replication
+
+Use replica sets in MongoDB
+
+👉 Benefits:
+
+High availability
+
+Automatic failover
+
+📊 3. Denormalization for Analytics
+New Collection: Sales Analytics
+
+{
+  "productId": "product_id",
+  "totalSales": 500,
+  "totalRevenue": 600000,
+  "dailySales": [
+    { "date": "2026-03-01", "count": 20 }
+  ]
+}
+
+
+⚡ 4. Additional Improvements
+
+Use aggregation pipelines for reports
+
+Cache popular products (Redis optional)
+
+Add indexes on analytics fields
+
+⚖️ Trade-offs
+
+More storage (due to denormalization)
+
+Slight delay in analytics updates
+
+Better performance and scalability
+
+
+📝 Reflection Report (≈220 words)
+
+During the schema refactor, one of the main challenges was balancing performance with data consistency. In the initial design, the schema was optimized for transactional operations, especially for handling orders efficiently. However, introducing analytical requirements required restructuring the data to support aggregation queries without impacting system performance. This led to the use of denormalization and pre-aggregated collections, which increased storage usage but significantly improved query speed.
+
+The new requirements also influenced decisions around scalability and availability. Implementing sharding allowed the system to handle high write throughput by distributing data across multiple nodes, especially for the orders collection. Replication was introduced to ensure high availability and fault tolerance, meaning the system could continue operating even if a node failed. These changes shifted the system slightly toward eventual consistency, particularly for analytics data, but this trade-off was acceptable given the performance benefits.
+
+Overall, the refactor improved the system by enabling faster analytical queries, better handling of large-scale traffic, and increased resilience. The system became more scalable and fault-tolerant, making it suitable for a growing e-commerce platform with high user demand and complex data processing needs.
