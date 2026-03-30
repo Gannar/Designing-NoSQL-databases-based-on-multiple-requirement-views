@@ -1,0 +1,78 @@
+🔑 1. Key Entities
+
+Users
+
+Products
+
+Orders
+
+🗄️ 2. Chosen Model
+
+Use a document-based model with MongoDB
+
+👉 Why:
+
+Flexible schema
+
+Good for nested data (orders with items)
+
+Scales well for high traffic
+
+📦 3. Collections & Schema
+👤 Users Collection
+{
+  "_id": "user_id",
+  "name": "Ali",
+  "email": "ali@email.com",
+  "address": "Tunis",
+  "createdAt": "date"
+}
+
+🛍️ Products Collection
+{
+  "_id": "product_id",
+  "name": "Laptop",
+  "description": "Gaming laptop",
+  "price": 1200,
+  "category": "Electronics",
+  "stock": 50
+}
+
+👉 Indexes:
+
+name (text index for search)
+
+category
+
+📦 Orders Collection
+
+{
+  "_id": "order_id",
+  "userId": "user_id",
+  "items": [
+    {
+      "productId": "product_id",
+      "name": "Laptop",
+      "price": 1200,
+      "quantity": 1
+    }
+  ],
+  "total": 1200,
+  "status": "shipped",
+  "createdAt": "date"
+}
+⚡ 4. Query Optimization
+
+Full-text search on products
+
+Index on userId in orders
+
+Index on createdAt for sorting
+
+⚖️ 5. Scalability & Consistency
+
+High write throughput for orders
+
+Eventual consistency acceptable for product catalog
+
+Strong consistency for order status
